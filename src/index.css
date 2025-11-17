@@ -1,0 +1,588 @@
+/* ---------- GLOBAL FONT & BACKGROUND (LIGHT THEME) ---------- */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+:root {
+  --uf-primary: #2563eb; /* Slightly deeper blue for modern feel */
+  --uf-primary-soft: rgba(37, 99, 235, 0.12);
+  --uf-secondary: #10b981; /* Soft green accent */
+  --uf-accent: #f59e0b; /* Warm orange accent */
+  --uf-dark: #f1f5f9; /* Softer light background */
+  --uf-surface: #ffffff;
+  --uf-card-bg: #ffffff;
+  --uf-border-subtle: rgba(15, 23, 42, 0.1);
+  --uf-radius-lg: 20px;
+  --uf-radius-xl: 28px;
+  --uf-shadow-soft: 0 20px 45px rgba(15, 23, 42, 0.15);
+  --uf-shadow-subtle: 0 12px 32px rgba(15, 23, 42, 0.1);
+  --uf-gradient-primary: linear-gradient(135deg, #2563eb, #3b82f6);
+  --uf-gradient-secondary: linear-gradient(135deg, #10b981, #34d399);
+  --uf-gradient-accent: linear-gradient(135deg, #f59e0b, #fbbf24);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  /* Enhanced Light Theme Background: Subtle animated gradient with soft patterns */
+  background: radial-gradient(
+      circle at top left,
+      rgba(37, 99, 235, 0.08),
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at top right,
+      rgba(245, 158, 11, 0.1),
+      transparent 65%
+    ),
+    radial-gradient(circle at bottom, rgba(16, 185, 129, 0.08), transparent 60%),
+    linear-gradient(145deg, #f1f5f9 0%, #ffffff 100%);
+  background-attachment: fixed;
+  color: #0f172a;
+  animation: subtle-bg-shift 20s ease-in-out infinite alternate;
+}
+
+/* Root app shell */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Center content a bit and give breathing space */
+.container {
+  padding-top: 1.8rem;
+  padding-bottom: 2.4rem;
+}
+
+/* ---------- NAVBAR (LIGHT THEME) ---------- */
+
+.navbar {
+  /* Light Theme Navbar: Subtle white/light background */
+  background: radial-gradient(
+    circle at top left,
+    #ffffff 0,
+    #f8fafc 40%,
+    #ffffff 100%
+  ) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08); /* Darker, subtle border */
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1); /* Lighter shadow */
+  backdrop-filter: blur(8px); /* Less aggressive blur */
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 1.2rem;
+  color: #0f172a !important; /* Dark brand color */
+}
+
+.navbar-brand::before {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  border-radius: 10px;
+  background: radial-gradient(circle at 20% 20%, #22c55e, #0ea5e9);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.7);
+}
+
+.navbar-dark .navbar-nav .nav-link {
+  color: #475569; /* Darker link color */
+  font-weight: 500;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding-inline: 0.9rem;
+  position: relative;
+  transition: color 0.18s ease-out, transform 0.16s ease-out;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link:focus {
+  color: #f97316;
+  transform: translateY(-1px);
+}
+
+.navbar-dark .navbar-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: 0.2rem;
+  height: 2px;
+  border-radius: 999px;
+  transform: scaleX(0);
+  transform-origin: center;
+  background: linear-gradient(90deg, #22c55e, #0ea5e9, #f97316);
+  transition: transform 0.16s ease-out;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover::after,
+.navbar-dark .navbar-nav .nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* Fixing the default bootstrap dark navbar text colors for light background */
+.navbar-expand-lg .navbar-nav .nav-link {
+  color: #475569; /* Ensure links are dark on light background */
+}
+.navbar-expand-lg .navbar-nav .nav-link:hover {
+  color: #f97316; /* Keep hover color */
+}
+.navbar-expand-lg .navbar-toggler-icon {
+  filter: invert(0); /* Ensure dark icon on light background */
+}
+.navbar-expand-lg .navbar-toggler {
+  border-color: rgba(15, 23, 42, 0.2);
+}
+.navbar-expand-lg .navbar-toggler:focus {
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* ---------- TYPOGRAPHY ---------- */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #0f172a; /* Dark color for headings */
+}
+
+h2 {
+  font-size: 1.7rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+h2::before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 30%, #0ea5e9, #1d4ed8);
+  box-shadow: 0 0 14px rgba(59, 130, 246, 0.85);
+}
+
+/* Subtle helper text */
+.text-muted {
+  color: #6b7280 !important;
+}
+
+/* ---------- CARDS (used everywhere: dashboard, profile etc.) ---------- */
+
+.card {
+  border-radius: var(--uf-radius-lg);
+  border: 1px solid var(--uf-border-subtle);
+  box-shadow: var(--uf-shadow-subtle);
+  overflow: hidden;
+  background: radial-gradient(circle at top, rgba(248, 250, 252, 0.9), #ffffff);
+  transition: transform 0.14s ease-out, box-shadow 0.14s ease-out,
+    border-color 0.14s ease-out, background 0.18s ease-out;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--uf-shadow-soft);
+  border-color: rgba(59, 130, 246, 0.35);
+  background: radial-gradient(
+    circle at top,
+    rgba(239, 246, 255, 0.95),
+    #ffffff
+  );
+}
+
+.card-title {
+  font-weight: 600;
+}
+
+/* A bit more padding inside Cards */
+.card-body {
+  padding: 1.3rem 1.4rem;
+}
+
+/* ---------- BUTTONS ---------- */
+
+.btn {
+  border-radius: 999px;
+  font-weight: 500;
+  padding-inline: 1.1rem;
+  padding-block: 0.48rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  transition: transform 0.12s ease-out, box-shadow 0.12s ease-out,
+    background-color 0.16s ease-out, border-color 0.16s ease-out;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 25px rgba(15, 23, 42, 0.28);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn-primary,
+.btn-outline-primary:hover {
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  border-color: transparent;
+}
+
+/* Secondary / outline tweaks */
+.btn-outline-secondary {
+  border-radius: 999px;
+}
+
+/* Status-style outline buttons */
+.btn-outline-success,
+.btn-outline-danger,
+.btn-outline-warning,
+.btn-outline-primary {
+  background-color: rgba(15, 23, 42, 0.01);
+}
+
+/* ---------- FORMS ---------- */
+
+.form-label {
+  font-weight: 500;
+  color: #111827;
+}
+
+.form-control,
+.form-select {
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  padding-block: 0.5rem;
+  padding-inline: 1rem;
+  font-size: 0.95rem;
+  box-shadow: 0 0 0 rgba(59, 130, 246, 0);
+  transition: box-shadow 0.12s ease-out, border-color 0.12s ease-out,
+    background-color 0.12s ease-out;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: rgba(59, 130, 246, 0.9);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+  background-color: #f9fafb;
+}
+
+/* Textarea keeps pill radius but a bit more height */
+textarea.form-control {
+  border-radius: 20px;
+}
+
+/* ---------- TABLES (Admin reports / users) ---------- */
+
+.table {
+  margin-bottom: 0;
+  font-size: 0.9rem;
+}
+
+.table thead {
+  background: radial-gradient(circle at top, #eff6ff, #e5e7eb);
+}
+
+.table thead th {
+  border-bottom-width: 0;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: #4b5563;
+}
+
+.table tbody tr {
+  transition: background-color 0.12s ease-out, transform 0.08s ease-out;
+}
+
+.table tbody tr:hover {
+  background-color: rgba(239, 246, 255, 0.8);
+  transform: translateY(-1px);
+}
+
+/* ---------- BADGES ---------- */
+
+.badge {
+  border-radius: 999px;
+  padding-inline: 0.7rem;
+  padding-block: 0.32rem;
+  font-weight: 500;
+}
+
+/* ---------- TABS (AdminDashboard Tabs) ---------- */
+
+.nav-tabs {
+  border-bottom: 1px solid rgba(148, 163, 184, 0.6);
+}
+
+.nav-tabs .nav-link {
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #6b7280;
+  font-weight: 500;
+  padding-inline: 1.1rem;
+  padding-block: 0.7rem;
+  border-radius: 0;
+}
+
+.nav-tabs .nav-link:hover {
+  color: #111827;
+  border-color: rgba(148, 163, 184, 0.5);
+  background-color: transparent;
+}
+
+.nav-tabs .nav-link.active {
+  color: #111827;
+  border-color: #2563eb;
+  background-color: transparent;
+}
+
+/* ---------- PROFILE PAGE SMALL TWEAKS ---------- */
+
+.card .spinner-border,
+.spinner-border,
+.spinner-grow {
+  color: #2563eb;
+}
+
+/* ---------- LEAFLET MAP STYLING ---------- */
+
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.3);
+  border: 1px solid rgba(15, 23, 42, 0.14);
+}
+
+/* Avoid duplicate definition, just keep rounded + shadow */
+.leaflet-popup-content-wrapper {
+  border-radius: 10px;
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.35);
+}
+
+/* Popup text */
+.leaflet-popup-content {
+  font-family: "Poppins", system-ui, sans-serif;
+  font-size: 0.85rem;
+}
+
+/* ---------- SMALL UTILITIES ---------- */
+
+.uf-section-subtitle {
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.uf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  background-color: rgba(15, 23, 42, 0.03);
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Make toasts float nicer above the UI */
+.Toastify__toast-container {
+  z-index: 9999;
+}
+
+/* ---------- AUTH PAGE LAYOUT (LIGHT THEME) ---------- */
+.uf-auth-wrapper {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  /* Light Theme Background: White/light base with subtle radial gradients */
+  background: radial-gradient(
+      circle at top left,
+      rgba(56, 189, 248, 0.1),
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(16, 185, 129, 0.08),
+      transparent 60%
+    ),
+    linear-gradient(to bottom right, #f8fafc 0%, #ffffff 100%);
+  /* New Image for Light Theme (Optional: I'm replacing the dark-themed image) */
+  background-image: url("https://images.unsplash.com/photo-1549490349-867c2688f4b0");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Card becomes a standard subtle light card to match theme */
+.uf-auth-card {
+  border-radius: 26px;
+  padding: 2.2rem;
+  border: 1px solid rgba(15, 23, 42, 0.1); /* Subtle dark border */
+  background: #ffffff; /* White background */
+  backdrop-filter: none; /* Remove blur */
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18); /* Soft shadow */
+  animation: fadeUp 0.55s ease-out;
+}
+
+/* Title w/ Icon Glow */
+.uf-auth-title {
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: #0f172a; /* Dark title color */
+  text-align: center;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.02em;
+}
+
+.uf-auth-title i {
+  font-size: 1.45rem;
+  text-shadow: 0 0 30px rgba(56, 189, 248, 0.65);
+}
+
+/* Dark text for links */
+.uf-auth-wrapper a {
+  color: #0d6efd; /* Primary blue link */
+  font-weight: 500;
+}
+
+.uf-auth-wrapper a:hover {
+  color: #0848a6; /* Darker blue on hover */
+}
+
+/* Soft fade animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Form input light theme */
+.uf-auth-card .form-control {
+  background-color: #ffffff; /* White input */
+  color: #0f172a; /* Dark text */
+  border-color: rgba(148, 163, 184, 0.6); /* Standard light border */
+}
+
+.uf-auth-card .form-control:focus {
+  background-color: #f9fafb; /* Very light background on focus */
+  color: #0f172a;
+  border-color: rgba(59, 130, 246, 0.9);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* Better labels */
+.uf-auth-card label {
+  color: #111827; /* Dark label color */
+  font-weight: 500;
+}
+
+/* ---------- ANIMATIONS ---------- */
+
+@keyframes subtle-bg-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(37, 99, 235, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(37, 99, 235, 0.5);
+  }
+}
+
+/* Apply fade-in animation to main content */
+.container {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.card {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.navbar {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+/* Enhanced button hover with glow */
+.btn-primary:hover {
+  animation: pulse-glow 1.5s infinite;
+}
+
+/* Tab hover effects */
+.nav-tabs .nav-link:hover {
+  background: var(--uf-gradient-primary);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: all 0.3s ease;
+}
+
+/* Card hover with subtle scale */
+.card:hover {
+  transform: scale(1.02);
+}
+
+/* Table row hover with color shift */
+.table tbody tr:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(37, 99, 235, 0.05),
+    rgba(16, 185, 129, 0.05)
+  );
+}
